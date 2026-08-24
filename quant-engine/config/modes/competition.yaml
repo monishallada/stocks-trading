@@ -1,0 +1,15 @@
+# Rank-seeking deployment. Full Kelly, leveraged gross, no drawdown halt: the
+# objective is final rank, not survival, so variance is a feature.
+# NOTE: this changes sizing and risk ONLY. Strategy logic is identical to live_real.
+mode_name: competition
+kelly_fraction: 1.0
+max_position_pct: 0.25
+max_gross_exposure: 2.0
+max_cluster_exposure_pct: 0.30
+drawdown_halt_pct: null
+rank_adaptive_sizing: true
+target_delta: 0.45
+dte_multiplier: 4.5
+min_dte_exit: 7
+max_spread_pct: 0.05
+ladder_strikes: false

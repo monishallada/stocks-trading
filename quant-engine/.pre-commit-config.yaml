@@ -1,0 +1,46 @@
+# Hooks run from the git root, which may be this directory or its parent
+# (the project currently lives in a `quant-engine/` subdirectory of the repo).
+# The `r=quant-engine; [ -d ... ] || r=.` dispatcher below makes every local
+# hook work under either layout, so re-rooting the repo needs no edits here.
+#
+# Install with: make hooks   (or scripts/install_hooks.sh)
+
+default_stages: [pre-commit]
+fail_fast: false
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=2048]
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.5
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      # The project's own credential scanner. Deliberately first among the
+      # local hooks: a leaked key must be caught even if type checking fails.
+      - id: secret-scan
+        name: Block credential-shaped strings
+        language: system
+        entry: bash -c 'r=quant-engine; [ -f "$r/scripts/scan_secrets.py" ] || r=.; exec python3 "$r/scripts/scan_secrets.py" "$@"' --
+        exclude: '(^|/)uv\.lock$'
+
+      - id: mypy-strict
+        name: mypy --strict (src/)
+        language: system
+        pass_filenames: false
+        types_or: [python, pyi]
+        entry: bash -c 'r=quant-engine; [ -d "$r/src" ] || r=.; cd "$r" && exec uv run --frozen mypy --strict src'

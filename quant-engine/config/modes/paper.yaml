@@ -1,0 +1,14 @@
+# Alpaca paper trading. Same code path as live_real, same risk posture; only
+# the broker base URL differs, and that comes from ALPACA_BASE_URL.
+mode_name: paper
+kelly_fraction: 0.3
+max_position_pct: 0.08
+max_gross_exposure: 1.0
+max_cluster_exposure_pct: 0.25
+drawdown_halt_pct: 0.15
+rank_adaptive_sizing: false
+target_delta: 0.45
+dte_multiplier: 4.5
+min_dte_exit: 7
+max_spread_pct: 0.03
+ladder_strikes: false

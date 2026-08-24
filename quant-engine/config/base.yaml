@@ -1,0 +1,52 @@
+# Non-secret defaults for every deployment mode.
+#
+# Layering: this file -> config/modes/{mode}.yaml -> environment -> CLI.
+# Secrets NEVER appear here. They come only from environment variables; see
+# .env.example and src/config.py::Secrets.
+
+default_mode: backtest
+
+project:
+  name: quant-engine
+  exchange_timezone: America/New_York
+
+paths:
+  # Relative paths resolve against the project root (the directory holding config/).
+  artifacts_dir: artifacts
+  logs_dir: artifacts/logs
+  data_dir: artifacts/data
+  duckdb_path: artifacts/data/quant.duckdb
+
+data:
+  # Theta Terminal runs locally; the ThetaData key authenticates the terminal,
+  # not these requests, so no credential belongs in this URL.
+  thetadata_base_url: http://127.0.0.1:25510
+  fmp_base_url: https://financialmodelingprep.com/api
+  alpaca_data_base_url: https://data.alpaca.markets
+  request_timeout_seconds: 30.0
+  max_retries: 3
+  retry_backoff_seconds: 1.5
+
+logging:
+  level: INFO
+  console_format: human
+  file_enabled: true
+  file_name: quant-engine.jsonl
+  max_bytes: 52428800      # 50 MiB per file
+  backup_count: 10
+  redact_secrets: true
+
+# Conservative fallbacks. Every mode file overrides all of these; they exist so
+# that a mode file which omits a key fails safe rather than failing open.
+mode:
+  kelly_fraction: 0.25
+  max_position_pct: 0.05
+  max_gross_exposure: 1.0
+  max_cluster_exposure_pct: 0.20
+  drawdown_halt_pct: 0.10
+  rank_adaptive_sizing: false
+  target_delta: 0.45
+  dte_multiplier: 4.5
+  min_dte_exit: 7
+  max_spread_pct: 0.03
+  ladder_strikes: false

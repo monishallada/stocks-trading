@@ -1,0 +1,14 @@
+# Historical simulation. Mirrors live_real risk so that backtested results are
+# comparable to what the conservative deployment would actually have done.
+mode_name: backtest
+kelly_fraction: 0.3
+max_position_pct: 0.08
+max_gross_exposure: 1.0
+max_cluster_exposure_pct: 0.25
+drawdown_halt_pct: 0.15
+rank_adaptive_sizing: false
+target_delta: 0.45
+dte_multiplier: 4.5
+min_dte_exit: 7
+max_spread_pct: 0.03
+ladder_strikes: false
